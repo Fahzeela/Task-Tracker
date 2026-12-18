@@ -1,11 +1,31 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+app = FastAPI(title="Task Tracker API")
 
-@app.get("/")
-def home():
-    return {"message": "Hello, FastAPI!"}
 
-@app.get("/about")
-def about():
-    return {"message": "This is my first FastAPI application"}
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
+@app.get("/tasks")
+def get_tasks():
+    tasks = [
+        {
+            "id": 1,
+            "title": "Learn Python",
+            "done": True
+        },
+        {
+            "id": 2,
+            "title": "Build FastAPI application",
+            "done": False
+        },
+        {
+            "id": 3,
+            "title": "Learn Git and GitHub",
+            "done": False
+        }
+    ]
+
+    return tasks
