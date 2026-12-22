@@ -29,8 +29,9 @@ tasks = [
 # Root endpoint
 @app.get("/")
 def home():
-    app_name = os.getenv("APP_NAME")
+    app_name = os.getenv("APP_NAME", "Task Tracker")
     return {"message": f"Welcome to {app_name}"}
+
 
 
 # Health check endpoint
