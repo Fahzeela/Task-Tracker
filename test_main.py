@@ -54,3 +54,33 @@ def test_create_task():
 
     assert response.status_code == 201
     assert response.json() == new_task
+
+
+# Test 6: Check whether an empty title is rejected
+def test_empty_title():
+    response = client.post(
+        "/tasks",
+        json={"id": 10, "title": "", "done": False}
+    )
+
+    assert response.status_code == 422
+
+
+# Test 7: Check whether a title longer than 100 characters is rejected
+def test_long_title():
+    response = client.post(
+        "/tasks",
+        json={"id": 11, "title": "A" * 101, "done": False}
+    )
+
+    assert response.status_code == 422
+
+
+# Test 8: Check whether ID 0 is rejected
+def test_invalid_id():
+    response = client.post(
+        "/tasks",
+        json={"id": 0, "title": "Learn Python", "done": False}
+    )
+
+    assert response.status_code == 422

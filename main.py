@@ -1,16 +1,21 @@
 
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+# Load environment variables from .env
+load_dotenv()
 
 # Create the FastAPI application
 app = FastAPI(title="Task Tracker API")
 
 
-# Define the Pydantic Task model
+# Define the Pydantic Task model with validation
 class Task(BaseModel):
-    id: int
-    title: str
-    done: bool
+    id: int = Field(gt=0)
+    title: str = Field(min_length=1, max_length=100)
+    done: bool = False
 
 
 # Store sample tasks
@@ -24,7 +29,8 @@ tasks = [
 # Root endpoint
 @app.get("/")
 def home():
-    return {"message": "Welcome to Task Tracker API"}
+    app_name = os.getenv("APP_NAME")
+    return {"message": f"Welcome to {app_name}"}
 
 
 # Health check endpoint
@@ -43,12 +49,10 @@ def get_tasks():
 @app.get("/tasks/{task_id}", response_model=Task)
 def get_task(task_id: int):
 
-    # Search for the task using its ID
     for task in tasks:
         if task.id == task_id:
             return task
 
-    # Return 404 if the task does not exist
     raise HTTPException(
         status_code=404,
         detail="Task not found"
@@ -67,7 +71,7 @@ def create_task(task: Task):
                 detail="Task ID already exists"
             )
 
-    # Add the new task to the list
+    # Add the new task
     tasks.append(task)
 
     return task
