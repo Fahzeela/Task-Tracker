@@ -13,3 +13,20 @@ Explore how AI can automate tasks and improve everyday activities.
 Strengthen my logical thinking, creativity, problem solving, and especially communication skill.
 Build my confidence to work effectively in a professional environment.
 
+# Problem 6: API key passed through URL query parameter
+
+1. Line or function:
+
+`def summary(key: str):`
+
+2. What is wrong:
+
+The API key is passed through the URL using `?key=...`. URLs can be saved in browser history and server logs.
+
+3. Why it matters:
+
+Someone might see or steal the API key and use it without permission.
+
+4. How I would fix it:
+
+Send the API key through a request header instead of the URL. For example, use the `X-API-Key` header in FastAPI and read the key from that header.
